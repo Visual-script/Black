@@ -1,0 +1,44 @@
+--// Services
+local Players = game:GetService("Players")
+local player = Players.LocalPlayer
+local playerGui = player:WaitForChild("PlayerGui")
+
+--// ScreenGui (on top)
+local screenGui = Instance.new("ScreenGui")
+screenGui.IgnoreGuiInset = false -- still respects safe area
+screenGui.ResetOnSpawn = false
+screenGui.DisplayOrder = 999999 -- always in front
+screenGui.Parent = playerGui
+
+--// Black cover for the Roblox menu (top-left corner)
+local menuCover = Instance.new("Frame")
+menuCover.Size = UDim2.new(0,100,0,40) -- width x height, adjust if needed
+menuCover.Position = UDim2.new(0,0,0,0) -- top-left
+menuCover.BackgroundColor3 = Color3.fromRGB(0,0,0)
+menuCover.BorderSizePixel = 0
+menuCover.Active = true
+menuCover.Selectable = true
+menuCover.ZIndex = 10
+menuCover.Parent = screenGui
+
+--// (Optional) full loading cover
+local cover = Instance.new("Frame")
+cover.Size = UDim2.new(1,0,1,0)
+cover.BackgroundColor3 = Color3.fromRGB(0,0,0)
+cover.BorderSizePixel = 0
+cover.ZIndex = 5
+cover.Parent = screenGui
+
+local textLabel = Instance.new("TextLabel")
+textLabel.Size = UDim2.new(1,0,0.1,0)
+textLabel.Position = UDim2.new(0,0,0.45,0)
+textLabel.Text = "Loading... 99%"
+textLabel.TextScaled = true
+textLabel.TextColor3 = Color3.fromRGB(255,255,255)
+textLabel.BackgroundTransparency = 1
+textLabel.Font = Enum.Font.SourceSansBold
+textLabel.ZIndex = 6
+textLabel.Parent = cover
+
+-- remove covers when ready
+-- screenGui:Destroy()
